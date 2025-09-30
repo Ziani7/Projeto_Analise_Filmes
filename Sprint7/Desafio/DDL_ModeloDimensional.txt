@@ -1,0 +1,33 @@
+CREATE TABLE dim_filme (
+    id_filme BIGINT PRIMARY KEY,
+    title VARCHAR(255),
+    generos VARCHAR(255),
+    release_date DATE
+);
+
+CREATE TABLE dim_tempo (
+    id_data INT PRIMARY KEY,
+    data_completa DATE,
+    dia INT,
+    ano VARCHAR(4),
+    mes VARCHAR(20)
+);
+
+CREATE TABLE fato_filme (
+    id_filme BIGINT,
+    mes_lancamento INT,
+    dia_lancamento INT,
+    budget BIGINT,
+    revenue BIGINT,
+    runtime BIGINT,
+    popularity DOUBLE PRECISION,
+    vote_average DOUBLE PRECISION,
+    vote_count BIGINT,
+    retorno_financeiro DOUBLE PRECISION,
+    ano_lancamento VARCHAR(4),
+    decada VARCHAR(10),
+    id_data INT,
+    PRIMARY KEY (id_filme, id_data),
+    FOREIGN KEY (id_filme) REFERENCES dim_filme (id_filme),
+    FOREIGN KEY (id_data) REFERENCES dim_tempo (id_data)
+);
